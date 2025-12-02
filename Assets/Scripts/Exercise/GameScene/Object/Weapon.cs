@@ -21,7 +21,7 @@ public class Weapon : MonoBehaviour
         {
             GameObject ammobj = Instantiate(Ammunition, point.position, point.rotation);
             //设置弹药的发射者
-            ammobj.GetComponent<Ammunition>().SetFireTank(ThisWeaponOwner);
+            ammobj.GetComponent<Ammunition>().SetFireTankInfo(ThisWeaponOwner);
         }
     }
 }

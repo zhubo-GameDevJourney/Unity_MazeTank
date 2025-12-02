@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -17,9 +18,9 @@ public abstract class TankBase : MonoBehaviour
     public Transform TankTurrent;
     public abstract void Attack();
 
-    public virtual void GotDamage(TankBase other)
+    public virtual void GotDamage(float fireTankATK)
     {
-        int damage = other.ATK - this.Def;
+        int damage = Convert.ToInt32(fireTankATK - this.Def);
         if (damage < 0)
         {
             damage = 0;

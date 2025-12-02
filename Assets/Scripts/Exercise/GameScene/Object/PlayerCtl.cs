@@ -14,9 +14,9 @@ public class PlayerCtl : TankBase
         }
     }
 
-    public override void GotDamage(TankBase other)
+    public override void GotDamage(float fireTankATK)
     {
-        base.GotDamage(other);
+        base.GotDamage(fireTankATK);
         GameSceneUI.Instance.UpdateHP(CurrentHP, MaxHP);
     }
 

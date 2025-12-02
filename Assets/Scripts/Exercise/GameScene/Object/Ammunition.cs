@@ -5,7 +5,9 @@ using UnityEngine;
 public class Ammunition : MonoBehaviour
 {
     public float Speed = 50f;
-    public TankBase FireTank;
+    public string FireTankTag;
+    public float FireTankATK;
+    public bool IsProcessed;
 
     public GameObject BoomEffect;
 
@@ -16,27 +18,41 @@ public class Ammunition : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Environment") || other.CompareTag("Destructible") ||
-            FireTank.CompareTag("Enemy") && other.CompareTag("Player") ||
-            FireTank.CompareTag("Player") && other.CompareTag("Enemy") /*限定敌人击中玩家，玩家击中敌人两种情况*/
-            ) 
+        //目标被销毁后，子弹不再处理碰撞，目标设定Destroy后会有一个短暂的时间存在，同时其会被置为null
+        if (other == null || IsProcessed)
+            return;
+        //防止多次触发
+        IsProcessed = true;
+
+        if (other.CompareTag("Environment") || other.CompareTag("Destructible"))
         {
-           if( other.GetComponent<TankBase>() is TankBase targetTankBase)
-            {
-                targetTankBase.GotDamage(FireTank);
-            }
-
-            //击中爆炸效果
-            GameObject boomEffect = Instantiate(BoomEffect, transform.position, transform.rotation);
-            SettingPanelScript.Instance.EnableSFXSettings(boomEffect);
+            HitEffect();
             Destroy(gameObject);
-
         }
+        else if(FireTankTag == "Player" && other.CompareTag("Enemy") ||
+           FireTankTag == "Enemy" && other.CompareTag("Player") /*限定敌人击中玩家，玩家击中敌人两种情况*/
+           )
+        {
+            if (other.GetComponent<TankBase>() is TankBase targetTankBase)
+            {
+                targetTankBase.GotDamage(FireTankATK);
+            }
+            HitEffect();
+            Destroy(gameObject);
+        }
+
     }
 
-    public void SetFireTank(TankBase tank)
+    public void SetFireTankInfo(TankBase tank)
     {
-        FireTank = tank;
+        FireTankTag = tank.tag;
+        FireTankATK = tank.ATK;
+    }
+
+    private void HitEffect()
+    {
+        GameObject boomEffect = Instantiate(BoomEffect, transform.position, transform.rotation);
+        SettingPanelScript.Instance.EnableSFXSettings(boomEffect);
 
     }
 }
