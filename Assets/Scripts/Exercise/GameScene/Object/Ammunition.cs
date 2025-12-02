@@ -34,7 +34,7 @@ public class Ammunition : MonoBehaviour
         }
     }
 
-    public void SetFireTankInfo(TankBase tank)
+    public void SetFireTank(TankBase tank)
     {
         FireTank = tank;
 
