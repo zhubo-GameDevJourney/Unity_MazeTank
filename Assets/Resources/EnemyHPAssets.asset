@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: EnemyHPAssets
   m_EditorClassIdentifier: 
   HPBack: {fileID: 2800000, guid: 003486d835e4cc04e9716c9a0bc2105a, type: 3}
-  HPFront: {fileID: 0}
+  HPFront: {fileID: 2800000, guid: 46abc2022232e7a4a9abdc8e333e01fa, type: 3}

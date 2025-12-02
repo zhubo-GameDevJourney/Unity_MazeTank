@@ -4,8 +4,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
 using System.Text;
-using JetBrains.Annotations;
-using OpenCover.Framework.Model;
 using UnityEngine;
 
 public class DataSaveMgr

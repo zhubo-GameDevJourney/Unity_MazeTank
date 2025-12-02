@@ -23,7 +23,12 @@ public class PlayerCtl : TankBase
 
     public override void Die()
     {
-        base.Die();
+        //base.Die(); 
+        //不要触发父类的Die方法，避免销毁玩家对象，改为触发游戏失败UI
+        
+        //暂停展示失败界面
+        Time.timeScale = 0;
+        LosePanel.Instance.ShowPanel();
     }
 
     void Update()

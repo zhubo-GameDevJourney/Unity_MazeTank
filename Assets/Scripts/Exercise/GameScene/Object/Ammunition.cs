@@ -14,6 +14,11 @@ public class Ammunition : MonoBehaviour
     private void Update()
     {
         transform.Translate(Vector3.forward * Speed * Time.deltaTime);
+        //³¬³ö·¶Î§Ïú»Ù×Óµ¯
+        if (transform.position.y < -10)
+        {
+            Destroy(gameObject);
+        }
     }
 
     private void OnTriggerEnter(Collider other)

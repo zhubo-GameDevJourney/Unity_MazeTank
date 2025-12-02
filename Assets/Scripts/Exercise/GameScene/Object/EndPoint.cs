@@ -6,9 +6,10 @@ public class EndPoint : MonoBehaviour
 {
     private void OnTriggerEnter(Collider other)
     {
-        if(other.CompareTag("Player"))
+        if (other.CompareTag("Player"))
         {
-            Debug.Log("µΩ¥Ô÷’µ„");
+            Time.timeScale = 0;
+            WinPanel.Instance.ShowPanel();
         }
     }
 }

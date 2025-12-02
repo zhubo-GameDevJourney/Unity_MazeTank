@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1635227073480956839}
   m_Layer: 0
   m_Name: SO_Simple_Cannon
-  m_TagString: Untagged
+  m_TagString: Ammunition
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -97,7 +97,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Speed: 50
-  FireTank: {fileID: 0}
+  FireTankTag: 
+  FireTankATK: 0
+  IsProcessed: 0
   BoomEffect: {fileID: 4259190780825000716, guid: bdc5d335e56a9d14dbd940ee1f4a88eb, type: 3}
 --- !u!1 &7012948355932404184
 GameObject:
